@@ -2,6 +2,8 @@
 
 *New in 1.4.0. Azure DevOps only — there are no work items in VS Code.*
 
+For the other direction — work items rendered **on a wiki page** — see [Work items and queries](Work-items-and-queries).
+
 Every work item gains a **Power Wiki** tab beside Details, History and Links,
 showing the wiki pages linked to that item.
 

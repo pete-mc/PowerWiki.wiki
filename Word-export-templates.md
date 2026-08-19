@@ -1,6 +1,6 @@
 # Word export templates
 
-*New in 1.4.0.*
+*New in 1.4.0.* See [Export to Word and PDF](Export-to-Word-and-PDF) for the export itself.
 
 Word exports can carry your own styling instead of PowerWiki's — cover page, headers, footers, fonts and heading styles.
 

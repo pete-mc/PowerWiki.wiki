@@ -1,0 +1,40 @@
+# Pages and navigation
+
+## The page tree
+
+The left rail is the wiki's page hierarchy. It loads a level at a time so a large wiki stays responsive, then upgrades to the full page list in the background — after which expanding a node is instant and the name filter can match a page nobody has opened.
+
+- **Resizable** — drag the rail's right edge; double-click the handle to reset.
+- **Filter by name** — type in the rail to narrow the tree, with matches highlighted.
+- **Drag and drop** to reorder pages and move them between parents.
+
+## Page operations
+
+From the tree's context menu or the page menu:
+
+| | |
+|---|---|
+| **New page / Add subpage** | Creates the page and opens it ready to edit |
+| **Rename** | Renames the page, updating inbound links (below) |
+| **Move** | Re-parents a page, with a destination picker |
+| **Delete** | Removes the page |
+| **Reorder** | Drag within the tree; the wiki's page order is maintained |
+
+## Renames update inbound links
+
+When you rename or move a page, PowerWiki finds every page that links to it, shows you which ones are affected, and rewrites them on confirm. Without this, renaming quietly breaks every link into the page — the built-in wiki leaves you to find them yourself.
+
+The same machinery repoints diagram references when a shared draw.io diagram is edited.
+
+## Search
+
+Two different things, deliberately:
+
+- **Tree filter** — matches page *names* locally as you type, instantly.
+- **Full-text search** — searches page *content* through the Azure DevOps Search service, the same index the built-in wiki uses, with highlighted snippets. Results can come from any wiki in the project.
+
+Content search needs no extra scope. If an organization's search index is still building, the service answers a valid query with zero results and a reason code — PowerWiki shows that reason rather than claiming nothing matched.
+
+## Deep links
+
+Page URLs use the hash, so browser back and forward work, links are shareable, and a link to a heading anchor lands on that heading. Heading permalinks copy a full Azure DevOps URL rather than a bare fragment.
