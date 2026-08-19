@@ -35,6 +35,20 @@ Two different things, deliberately:
 
 Content search needs no extra scope. If an organization's search index is still building, the service answers a valid query with zero results and a reason code — PowerWiki shows that reason rather than claiming nothing matched.
 
+## How page titles become file names
+
+Worth knowing, because it explains file names that look odd in the repository.
+
+Azure DevOps stores a wiki page as a file named after its title, with **spaces replaced by hyphens**. A hyphen that is genuinely part of the title is therefore escaped as `%2D`, so the page *List - Firewall rules* is stored as:
+
+```
+List-%2D-Firewall-rules.md
+```
+
+You never have to type that — link to pages by their title, or use the page-link picker. PowerWiki resolves both the literal reading and the file-name reading, so links to titles containing hyphens, spaces or both work.
+
+> Links to such pages were broken before **1.4.1** ([GitHub #29](https://github.com/pete-mc/PowerWiki/issues/29)): the escape was decoded too early, making a real hyphen indistinguishable from one that had been a space.
+
 ## Deep links
 
 Page URLs use the hash, so browser back and forward work, links are shareable, and a link to a heading anchor lands on that heading. Heading permalinks copy a full Azure DevOps URL rather than a bare fragment.

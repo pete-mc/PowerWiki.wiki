@@ -18,6 +18,12 @@ Note that editing a shared diagram commits to the other referencing pages, so th
 
 Expected, and not something PowerWiki can fix: the attachments API has no delete endpoint. See [Attachments](Attachments) for how to prune them with Git.
 
+## A link to a page with a hyphen in its title does not work
+
+Fixed in **1.4.1**. Azure DevOps stores a space in a page title as a hyphen, so a real hyphen is escaped as `%2D` — *List - Firewall rules* is stored as `List-%2D-Firewall-rules`. PowerWiki used to decode that escape too early, after which a real hyphen was indistinguishable from a space, and the link resolved to a page that did not exist.
+
+Upgrade to 1.4.1 or later. See [Pages and navigation](Pages-and-navigation#how-page-titles-become-file-names).
+
 ## A mention shows as "unknown user"
 
 The identity could not be resolved — usually a deleted user, or a host that does not expose the identity service. PowerWiki shows a neutral chip with the GUID on hover rather than the raw tag, and never rewrites your stored Markdown.
