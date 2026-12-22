@@ -22,6 +22,8 @@ It ships as two extensions sharing one codebase, plus a server for AI assistants
 - **Embeds** — YouTube, Loom, Figma and Power BI links play in the page. See [Reading and rendering](Reading-and-rendering#embeds).
 - **[Using PowerWiki on a phone](Using-PowerWiki-on-a-phone)** — a bottom bar, a search-first Pages sheet with Favourites and Recent, reading mode, and section editing with **Add photo**.
 - **[AI assistants and MCP](AI-assistants-and-MCP)** — `npx powerwiki-mcp`, agent skills, and **⋮ › Use with AI assistants…**.
+- **A faster first page** — requests run in parallel and the page tree from your last visit shows at once; on a throttled mid-range phone a page you come back to shows its text in about three seconds.
+- **VS Code** — the extension offers the PowerWiki MCP server to agent mode, and now needs VS Code 1.101 or later. See [PowerWiki in VS Code](PowerWiki-in-VS-Code).
 
 **Unchanged:** the permissions PowerWiki asks for, and how pages are stored. Query tables are now saved in the two-line form the built-in wiki reads; see [Markdown differences](Markdown-differences#query-tables).
 

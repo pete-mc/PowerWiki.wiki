@@ -8,6 +8,8 @@ The Explorer is the page tree. Click a Markdown file belonging to a wiki and it 
 code --install-extension dataversepowertools.powerwiki-vscode
 ```
 
+Requires VS Code 1.101 or later (2.0). The extension also offers the PowerWiki MCP server to VS Code's agent mode; turn that off with the `powerwiki.mcpServer.enabled` setting. See [AI assistants and MCP](AI-assistants-and-MCP).
+
 ## What works
 
 | | |
