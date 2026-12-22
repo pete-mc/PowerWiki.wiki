@@ -15,20 +15,26 @@ code --install-extension dataversepowertools.powerwiki-vscode
 | Browse and render | Markdown (CommonMark + GFM), Mermaid, KaTeX, callouts, `[[_TOSP_]]` |
 | Navigate | Wiki links open the target page's file, so the Explorer stays in step |
 | Search | Full-text across the wiki, with highlighted snippets |
-| Edit | Code, split and rich-text editors; drafts autosave |
+| Edit | Code, split and rich-text editors; drafts autosave; a save over a file that changed on disk is merged and shown for review |
+| Paste | Word, Google Docs, Confluence and web content pastes as clean Markdown; embedded images become attachments |
+| Task lists | Tick and untick `- [ ]` items in the page view; each tick saves the file |
 | Page operations | Create, rename, move, reorder (`.order` is maintained), delete |
 | Attachments | Insert, list and **replace** — a local file has none of the API's create-only limits |
 | Diagrams | draw.io round-trips, storing revisions in `.attachments` |
 | History | `git log --follow`, so a renamed page keeps its whole history |
 | Export | Word (.docx), through a save dialog — optionally with your own template |
+| Narrow panels | Under 760 px wide, the [phone layout](Using-PowerWiki-on-a-phone): a bottom bar, a Pages sheet with Favourites and Recent (kept in the workspace's state), larger type, tables as cards, and section editing |
+| Dashboards | The grid, text tiles and dashboard link cards render; Boards and Repos widgets say they are unavailable |
 
 ## What is missing, and why
 
 These need the Azure DevOps service rather than the files, so they are **absent rather than broken**:
 
-- **Comments** — stored by the service, not in the repository.
+- **Comments** — stored by the service, not in the repository. That includes [comments on selected text, suggested edits, reactions and Needs your review](Comments-and-suggestions).
 - **Follow and notifications** — a subscription held by the service.
 - **Work item badges and `@mentions`** — rendered exactly as written, with nothing fetched to fill them in. `#1234` stays `#1234`.
+- **Query tables, query charts, work item trees, dashboard tiles and pull request lists** — they show an "unavailable" message, and the Markdown is left as written.
+- **Embedded YouTube, Loom, Figma and Power BI frames** — the links stay links, because a webview cannot send the Referer YouTube requires and Power BI's sign-in does not work in desktop applications.
 - **PDF export** — it works by printing, and a VS Code webview has no print pipeline. Word export is offered instead.
 
 ## Finding your wiki
@@ -59,6 +65,8 @@ Pages follow VS Code's own convention. A single Explorer click opens the page in
 ## Saving
 
 Saving writes the file. It does **not** commit — that stays with your normal Git workflow, unlike the Azure DevOps wiki where every save is a commit. When the page is also open in a text editor, PowerWiki edits that document and saves it, so the change lands in your undo stack rather than behind the editor's back.
+
+If the file changed on disk after you started editing (a `git pull`, another editor), PowerWiki merges your edit with the new file and shows the result for review, marking overlapping lines for you to resolve — the same flow as in Azure DevOps. Saving also writes query tables in the two-line form the built-in wiki reads.
 
 ## Commands
 

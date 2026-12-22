@@ -7,6 +7,9 @@ The left rail is the wiki's page hierarchy. It loads a level at a time so a larg
 - **Resizable** — drag the rail's right edge; double-click the handle to reset.
 - **Filter by name** — type in the rail to narrow the tree, with matches highlighted.
 - **Drag and drop** to reorder pages and move them between parents.
+- **Collapsible** on medium-width screens; PowerWiki remembers the choice in the browser.
+
+*New in 2.0:* in a narrow window or on a phone, the tree moves into a **Pages** sheet opened from a bottom bar, with a find-a-page box, **Favourites** and **Recent** pages. A breadcrumb above the title shows where a page sits on medium and narrow screens. See [Using PowerWiki on a phone](Using-PowerWiki-on-a-phone).
 
 ## Page operations
 
@@ -52,3 +55,5 @@ You never have to type that — link to pages by their title, or use the page-li
 ## Deep links
 
 Page URLs use the hash, so browser back and forward work, links are shareable, and a link to a heading anchor lands on that heading. Heading permalinks copy a full Azure DevOps URL rather than a bare fragment.
+
+Azure DevOps sign-in drops the `#` part of a URL, so a shareable link also carries the page in a `?route=` query parameter. PowerWiki reads it on load and removes it from the address, so a link opened by someone who has to sign in first still lands on the right page.

@@ -22,11 +22,11 @@ The built-in **Wiki** hub is untouched and stays where it was. Both read the sam
 | Scope | Used for |
 |---|---|
 | `vso.wiki_write` | Read and write pages, page moves, attachments and comments |
-| `vso.work` | **Read** work items and saved queries, for badges and query tables |
-| `vso.code` | Read the wiki's backing Git repository, for page history and the byline |
+| `vso.work` | **Read** work items and saved queries, for badges, query tables, charts, trees and dashboard tiles |
+| `vso.code` | Read the wiki's backing Git repository, for page history and the byline, and a repository's pull requests for dashboards |
 | `vso.notification_write` | Follow/unfollow page subscriptions |
 
-`vso.work` is read-only, and stays that way — see [Permissions and privacy](Permissions-and-privacy) for why the work item tab needs nothing more.
+**Upgrading to 2.0 needs no re-approval:** it asks for exactly the same scopes as 1.x. `vso.work` is read-only, and stays that way — see [Permissions and privacy](Permissions-and-privacy) for why the work item tab needs nothing more.
 
 ## VS Code
 
@@ -36,6 +36,14 @@ code --install-extension dataversepowertools.powerwiki-vscode
 
 It works entirely off a **cloned wiki repository** — no sign-in and no personal access token. See [PowerWiki in VS Code](PowerWiki-in-VS-Code).
 
+## AI assistants
+
+```bash
+npx -y powerwiki-mcp --help
+```
+
+The MCP server runs on your own machine. See [AI assistants and MCP](AI-assistants-and-MCP), or **⋮ › Use with AI assistants…** in PowerWiki for steps with your organisation filled in.
+
 ## Versions
 
-Both extensions carry the same version number, so a given version means the same PowerWiki in both places.
+Both extensions and the `powerwiki-mcp` package carry the same version number, so a given version means the same PowerWiki in all three places.

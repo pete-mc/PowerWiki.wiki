@@ -34,11 +34,51 @@ That is intentional. A hash run followed immediately by a digit stays a work ite
 
 ## A page renders differently in the built-in wiki
 
-Expected for a small, documented set of features — callouts, KaTeX, newer Mermaid types and spaceless headings. All of them degrade to readable text. See [Markdown differences](Markdown-differences).
+Expected for a small, documented set of features — callouts, newer Mermaid types, spaceless headings, embeds, and PowerWiki's charts, trees and dashboards. All of them degrade to readable text, or to a query table. See [Markdown differences](Markdown-differences).
 
 ## PDF export is missing in VS Code
 
 It is hidden there on purpose: PDF export prints the rendered document, and a VS Code webview has no print pipeline. Word export is offered instead.
+
+## The built-in wiki says "Error occurred in fetching query results"
+
+The page probably has a query table written on one line, `::: query-table <id> :::`, as earlier PowerWiki versions wrote it. The built-in wiki cannot read that form and also leaves out the rest of the page. Open the page in PowerWiki 2.0 and save it: query tables are saved in the two-line form (`:::query-table <id>`, then `:::`). See [Markdown differences](Markdown-differences#query-tables).
+
+## My chart or work item tree shows as plain text in the built-in wiki
+
+`::: query-chart` and `::: workitem-tree` are PowerWiki only. To give built-in wiki readers the data, write a query table with a `<!-- powerwiki: chart … -->` or `<!-- powerwiki: tree … -->` comment on the line **directly** above it. See [Work items and queries](Work-items-and-queries#falling-back-in-the-built-in-wiki).
+
+## My `<!-- powerwiki: … -->` comment does nothing
+
+It must be alone on the line directly above the `:::query-table` line, with no blank line in between. A comment with an unknown kind or an invalid option shows a message above the table instead.
+
+## "This query isn't a tree query"
+
+A `tree` comment needs a saved **tree** query: in Boards, Queries, New query, choose *Tree of work items*, save it, and use its id. PowerWiki cannot create queries for you.
+
+## A dashboard widget says it is unavailable
+
+In VS Code and the local sandbox there is no Azure Boards or Repos connection, so widgets keep their place but show no data. In Azure DevOps, check that you can open the query or repository yourself: widgets run as you.
+
+## There is no Resolve button on a comment
+
+Azure DevOps lets only a comment's creator resolve or reopen it, so **Resolve** appears only on threads you started. Applying or dismissing someone else's suggestion answers the thread, and PowerWiki shows it as settled.
+
+## A suggestion cannot be applied automatically
+
+The lines the suggestion changes have since been rewritten. Read the diff (**View full diff**) and make the change by hand, or dismiss it.
+
+## My save turned into a merge review
+
+Someone else saved the page while you were editing. PowerWiki merged the two edits instead of overwriting theirs; review the result and save. See [Editing pages](Editing-pages#when-someone-else-saved-first).
+
+## On a phone, Share copied the link instead of opening the share sheet
+
+Azure DevOps runs PowerWiki in a frame that does not allow the browser's share sheet, so **Share** copies the link and says so. Paste it wherever you meant to share it; the link survives sign-in.
+
+## On a phone, where are the menu and search icons?
+
+In 2.0 they moved to the bottom bar: **Pages** and **Search**. The bar hides while you scroll down; scroll up a little to bring it back.
 
 ## Something else
 

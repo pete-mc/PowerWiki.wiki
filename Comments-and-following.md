@@ -6,8 +6,10 @@ Both features use Azure DevOps' own services, so they behave exactly as the buil
 
 Open the comments panel from the page header, which shows the current comment count.
 
-- Read and add top-level page comments.
+- Read and add page comments, with replies and **Resolve**.
 - Comments are stored by the Azure DevOps comments service, not in your wiki's Git repository, so they are shared with the built-in wiki rather than duplicated.
+
+*New in 2.0:* comments on selected text, suggested edits, reactions and **Needs your review**. See [Comments and suggestions](Comments-and-suggestions).
 
 ## Following a page
 
