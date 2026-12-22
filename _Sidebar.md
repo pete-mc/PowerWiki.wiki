@@ -23,5 +23,6 @@
 - [Theming](Theming)
 - [PowerWiki in VS Code](PowerWiki-in-VS-Code)
 - [Permissions and privacy](Permissions-and-privacy)
+- [Publishing docs from GitHub](Publishing-docs-from-GitHub)
 - [Troubleshooting](Troubleshooting)
 - [Development](Development)
